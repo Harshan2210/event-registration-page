@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect | Event Registration</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #172033;
+      background: linear-gradient(135deg, #eef2ff, #f8fafc 55%, #e0f2fe);
+      min-height: 100vh;
+    }
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,.9);
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; color: #4338ca; }
+    .tag { color: #64748b; font-size: .9rem; }
+    main {
+      width: min(1050px, 92%);
+      margin: 48px auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(30, 41, 59, .12);
+    }
+    .intro {
+      padding: 52px 42px;
+      color: white;
+      background: linear-gradient(150deg, #4338ca, #2563eb 65%, #0ea5e9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      width: fit-content;
+      padding: 8px 13px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 30px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: 1.08; margin: 22px 0 16px; }
+    .intro p { color: #e0e7ff; line-height: 1.7; }
+    .event-info { margin-top: 28px; display: grid; gap: 16px; }
+    .info-item { display: flex; gap: 12px; align-items: center; color: #f8fafc; }
+    .info-icon { font-size: 1.25rem; }
+    .form-area { padding: 42px; }
+    h2 { margin: 0 0 8px; font-size: 1.7rem; }
+    .sub { color: #64748b; margin: 0 0 28px; line-height: 1.5; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .full { grid-column: 1 / -1; }
+    label { font-size: .9rem; font-weight: 700; color: #334155; }
+    input, select, textarea {
+      width: 100%; padding: 12px 13px; border: 1px solid #cbd5e1;
+      border-radius: 9px; font: inherit; color: #172033; background: #fff;
+      outline: none; transition: border .2s, box-shadow .2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.13);
+    }
+    textarea { resize: vertical; min-height: 85px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; color: #64748b; font-size: .88rem; line-height: 1.45; }
+    .check input { width: auto; margin-top: 3px; }
+    button {
+      width: 100%; border: 0; border-radius: 10px; padding: 14px;
+      color: white; background: #4f46e5; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: background .2s, transform .2s;
+    }
+    button:hover { background: #3730a3; transform: translateY(-1px); }
+    #success { display: none; margin-top: 16px; padding: 13px; border-radius: 9px; background: #ecfdf5; color: #047857; font-size: .92rem; }
+    footer { text-align: center; color: #64748b; padding: 0 15px 28px; font-size: .85rem; }
+    @media (max-width: 760px) {
+      main { grid-template-columns: 1fr; margin: 24px auto; }
+      .intro { padding: 36px 28px; }
+      .form-area { padding: 32px 25px; }
+    }
+    @media (max-width: 480px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .full { grid-column: auto; }
+      header { padding: 18px 5%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">CAMPUS CONNECT</div>
+    <div class="tag">College Events • 2026</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <span class="eyebrow">You're invited</span>
+      <h1>Make memories.<br>Meet your people.</h1>
+      <p>Be part of our annual college celebration! Explore exciting activities, connect with students, and show off your talents.</p>
+      <div class="event-info">
+        <div class="info-item"><span class="info-icon">📅</span><span><strong>Date</strong><br>20 December 2026</span></div>
+        <div class="info-item"><span class="info-icon">📍</span><span><strong>Venue</strong><br>College Main Auditorium</span></div>
+        <div class="info-item"><span class="info-icon">🎉</span><span><strong>Entry</strong><br>Free registration for students</span></div>
+      </div>
+    </section>
+
+    <section class="form-area">
+      <h2>Event Registration</h2>
+      <p class="sub">Fill in your details to reserve your spot. All fields marked with * are required.</p>
+      <form id="registrationForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full name *</label>
+            <input id="name" name="name" type="text" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address *</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number *</label>
+            <input id="phone" name="phone" type="tel" placeholder="Your mobile number" pattern="[0-9+\-\s]{10,15}" required>
+          </div>
+          <div class="field">
+            <label for="department">Department *</label>
+            <select id="department" name="department" required>
+              <option value="">Select department</option>
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Electronics and Communication</option>
+              <option>Electrical and Electronics</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="year">Year of study *</label>
+            <select id="year" name="year" required>
+              <option value="">Select year</option>
+              <option>First Year</option><option>Second Year</option>
+              <option>Third Year</option><option>Final Year</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="event">Choose an event *</label>
+            <select id="event" name="event" required>
+              <option value="">Select an event</option>
+              <option>Technical Quiz</option><option>Paper Presentation</option>
+              <option>Code Challenge</option><option>Photography</option>
+              <option>Dance and Music</option><option>Sports</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="notes">Any message (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Tell us if you have any questions..."></textarea>
+          </div>
+          <div class="field full">
+            <label class="check"><input type="checkbox" required> I confirm that the information provided is correct and agree to the event guidelines.</label>
+          </div>
+          <div class="field full">
+            <button type="submit">Register Now →</button>
+          </div>
+        </div>
+        <div id="success" role="status">🎉 Registration details submitted! This demo page does not send data to a server.</div>
+      </form>
+    </section>
+  </main>
+  <footer>© 2026 Campus Connect · College Event Registration</footer>
+
+  <script>
+    document.getElementById("registrationForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      document.getElementById("success").style.display = "block";
+      document.getElementById("success").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      this.reset();
+    });
+  </script>
+</body>
+</html>
